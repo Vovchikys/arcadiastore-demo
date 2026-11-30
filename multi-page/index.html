@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcadiaStore — техніка та аксесуари, Gagarinn Plaza</title>
+<meta name="description" content="Магазин техніки та аксесуарів на 3 поверсі ТРЦ Gagarinn Plaza, Одеса. Смартфони, ноутбуки, звук, годинники, консолі, послуги й ремонт.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 36V20a15 15 0 0 1 30 0v16' fill='none' stroke='%23191714' stroke-width='4.5'/%3E%3Cpath d='M14 36V22a6 6 0 0 1 12 0v14z' fill='%23E2492D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="mhero">
+    <div class="wrap">
+      <div class="mhero__top">
+        <h1 class="split">Техніка й аксесуари<br>на Аркадії, <em>3&nbsp;поверх</em></h1>
+        <div class="mhero__aside" data-reveal style="--d:.3s">
+          <p>25 років на ринку. iPhone, Mac, Apple Watch, швейцарські годинники, trade‑in і AppleService.</p>
+          <a class="link" href="contacts.html">Генуезька 5/2, Gagarinn Plaza</a>
+        </div>
+      </div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="split">Зараз беруть</h2>
+        <div class="rail-nav"><button type="button" data-dir="-1" aria-label="Назад"></button><button type="button" data-dir="1" aria-label="Вперед"></button></div>
+      </div>
+      <div class="rail" id="rail" data-reveal></div>
+      <p style="margin-top:22px"><a class="link" href="catalog.html">Увесь каталог</a></p>
+    </div>
+  </section>
+
+  <div id="ticker"></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="split">Зробимо на місці</h2>
+        <a class="link" href="services.html">Усі послуги й ціни</a>
+      </div>
+      <div id="svc"></div>
+    </div>
+  </section>
+
+  <section class="visitband">
+    <div class="wrap visitband__in">
+      <div>
+        <h2 class="split">Приходьте порівняти<br>наживо</h2>
+      </div>
+      <div data-reveal>
+        <p>Генуезька 5/2, ТРЦ Gagarinn Plaza, третій поверх. Щодня з 10:00 до 22:00.</p>
+        <a class="btn" href="contacts.html">Как нас найти</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../config.js"></script>
+<script src="../shared/data.js"></script>
+<script src="../shared/art.js"></script>
+<script src="../shared/lead.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var A = ARCADIA;
+  var tiles = [
+    ['iphone', 'a', 'phone', '#D8772F'], ['mac', 'b', 'laptop', '#B7C7D3'], ['wear', 'c', 'watch', '#BDB7AC'],
+    ['lux', 'd', 'luxwatch', '#C9A55A'], ['other', 'e', 'camera', '#2A2A2C'], ['acc', 'g', 'case', '#B8603F']
+  ];
+  document.getElementById('bento').innerHTML = tiles.map(function (t, i) {
+    var n = A.products.filter(function (p) { return p.cat === t[0]; }).length;
+    var prices = A.products.filter(function (p) { return p.cat === t[0] && p.price != null; }).map(function (p) { return p.price; });
+    return '<a class="tile tile--' + t[1] + '" href="catalog.html?cat=' + t[0] + '" data-reveal="scale" style="--d:' + (i * 0.06) + 's"><div><h3>' + A.catName(t[0]) + '</h3><small>' + n + ' ' + A.plural(n, ['модель', 'моделі', 'моделей']) + (prices.length ? ' · від ' + A.money(Math.min.apply(null, prices)) : ' · ціна за запитом') + '</small></div>' +
+      A.art(t[2], t[3]) + '<span class="go" aria-hidden="true">' + A.icon.arrow + '</span></a>';
+  }).join('');
+
+  var picks = ['iphone-17-pro-max', 'rolex-datejust-41', 'macbook-air-m4', 'airpods-pro-3', 'iphone-16-pro-max', 'cartier-ballon-bleu', 'galaxy-z-flip6', 'apple-watch-ultra-3'];
+  var rail = document.getElementById('rail');
+  rail.innerHTML = picks.map(function (id) { return A.cardHTML(A.byId(id), 'link'); }).join('');
+  document.querySelectorAll('.rail-nav button').forEach(function (b) {
+    b.innerHTML = A.icon.arrow;
+    b.addEventListener('click', function () { rail.scrollBy({ left: +b.dataset.dir * rail.clientWidth * .75, behavior: 'smooth' }); });
+  });
+
+  document.getElementById('ticker').innerHTML = A.tickerHTML();
+  A.services(document.getElementById('svc'), { limit: 4, cta: 'services.html#request' });
+})();
+</script>
+</body>
+</html>

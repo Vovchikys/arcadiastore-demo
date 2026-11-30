@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакти — ArcadiaStore, Gagarinn Plaza</title>
+<meta name="description" content="Генуезька 5/2, ТРЦ Gagarinn Plaza, 3 поверх. Щодня 10:00–22:00.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 36V20a15 15 0 0 1 30 0v16' fill='none' stroke='%23191714' stroke-width='4.5'/%3E%3Cpath d='M14 36V22a6 6 0 0 1 12 0v14z' fill='%23E2492D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="contacts">
+<main>
+  <div class="wrap page-head">
+    <div class="crumbs"><a href="index.html">Головна</a><span>/</span><span>Контакти</span></div>
+    <h1 class="split">Генуезька 5/2,<br>третій поверх</h1>
+  </div>
+
+  <section class="wrap two" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div>
+      <ul class="vlist" data-reveal>
+        <li><span>Де</span>ТРЦ Gagarinn Plaza, 3 поверх</li>
+        <li><span>Режим</span>щодня 10:00–22:00</li>
+        <li><span>Телефон</span><a href="tel:+380665090101">+380 66 509 01 01</a></li>
+        <li><span>Написати</span><span style="color:inherit"><a href="viber://chat?number=%2B380665090101">Viber</a> · <a href="https://wa.me/380665090101" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+380665090101" target="_blank" rel="noopener">Telegram</a></span></li>
+        <li><span>Telegram-канал</span><a href="https://t.me/arcadiastore" target="_blank" rel="noopener">@arcadiastore</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/apple100watch/" target="_blank" rel="noopener">@apple100watch</a></li>
+      </ul>
+      <div id="plan" data-reveal></div>
+    </div>
+    <div>
+      <iframe class="map" title="Gagarinn Plaza на мапі" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="map" style="aspect-ratio:1/1.05"></iframe>
+      <p style="margin-top:14px"><a class="link" href="https://maps.google.com/?q=Gagarinn+Plaza+Odesa" target="_blank" rel="noopener">Прокласти маршрут у Google Maps</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="request" style="background:var(--paper-2)">
+    <div class="wrap two">
+      <div>
+        <h2 class="split">Залиште номер —<br>передзвонимо</h2>
+        <p class="lead-text" data-reveal style="margin-top:18px">Підкажемо щодо наявності, відкладемо товар або запишемо на послугу.</p>
+      </div>
+      <div id="form" data-reveal></div>
+    </div>
+  </section>
+</main>
+
+<script src="../config.js"></script>
+<script src="../shared/data.js"></script>
+<script src="../shared/art.js"></script>
+<script src="../shared/lead.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var A = ARCADIA;
+  document.getElementById('plan').innerHTML = A.planHTML();
+  document.getElementById('map').src = A.store.mapEmbed;
+  document.getElementById('form').innerHTML = A.formHTML({ id: 'ct', source: 'Сторінка «Контакти»' });
+})();
+</script>
+</body>
+</html>

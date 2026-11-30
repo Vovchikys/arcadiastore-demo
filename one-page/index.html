@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcadiaStore — техніка та аксесуари в Gagarinn Plaza, Одеса</title>
+<meta name="description" content="Смартфони, ноутбуки, навушники та аксесуари. Робочі зразки на вітрині, наклеювання скла, перенесення даних, trade‑in. Генуезька 5/2, ТРЦ Gagarinn Plaza, 3 поверх.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 36V20a15 15 0 0 1 30 0v16' fill='none' stroke='%23191714' stroke-width='4.5'/%3E%3Cpath d='M14 36V22a6 6 0 0 1 12 0v14z' fill='%23E2492D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* ——— Первый экран ——— */
+  .hero { padding: clamp(28px, 5vw, 64px) 0 0; }
+  .hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: center; }
+  .hero__grid > * { min-width: 0; }
+  .hero h1 { font-size: clamp(44px, 7.6vw, 112px); line-height: .95; letter-spacing: -.045em; margin: 18px 0 26px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero__place { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 500; border: 1px solid var(--ink); border-radius: 99px; padding: 6px 14px 6px 8px; }
+  .hero__place b { background: var(--ink); color: var(--paper); border-radius: 99px; padding: 2px 9px; font-size: 12px; }
+  .hero__cta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+  .stage { position: relative; aspect-ratio: 1 / 1.02; max-width: 560px; justify-self: end; width: 100%; }
+  .stage__disc { position: absolute; inset: 9% 6% 7% 8%; border-radius: 50%; background: var(--paper-2); }
+  .stage__disc::after { content: ''; position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed var(--line); }
+  .stage__item { position: absolute; transition: translate .5s var(--ease); }
+  .stage__item .art { width: 100%; height: auto; }
+  .stage__item > div { animation: drop 1.1s var(--ease) both; animation-delay: var(--d); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(var(--r0, -20deg)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+  .s-phone { width: 52%; left: 22%; top: 2%; } .s-phone > div { --r: -9deg; --r0: -30deg; --d: .25s; }
+  .s-watch { width: 33%; left: 0; top: 46%; } .s-watch > div { --r: 12deg; --r0: 40deg; --d: .45s; }
+  .s-buds { width: 38%; right: -2%; top: 50%; } .s-buds > div { --r: -6deg; --r0: 18deg; --d: .6s; }
+  .ptag { position: absolute; z-index: 3; background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px; padding: 7px 12px 7px 20px; font-size: 13px; line-height: 1.25; text-align: left;
+    transform: rotate(var(--r, 4deg)); transition: transform .3s var(--ease), background-color .2s; animation: tagin .7s var(--ease) both; animation-delay: var(--d); }
+  .ptag::before { content: ''; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); }
+  .ptag b { display: block; font-size: 15px; }
+  .ptag:hover { transform: rotate(0) scale(1.04); background: #fff; }
+  @keyframes tagin { from { opacity: 0; transform: translateY(10px) rotate(0); } }
+  .t1 { right: 2%; top: 12%; --r: 5deg; --d: 1.1s; } .t2 { left: 2%; bottom: 8%; --r: -4deg; --d: 1.25s; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--ink); }
+  .facts > div { padding: 18px 20px 22px 0; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+  .facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .facts b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
+
+  .sec { padding: clamp(64px, 9vw, 128px) 0; }
+  .sec__head { display: grid; grid-template-columns: 1fr minmax(0, 380px); gap: 24px 40px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .sec__head p { margin: 0; color: var(--ink-2); }
+
+  /* ——— Подборки: горизонтальная прокрутка ——— */
+  .hs { background: var(--ink); color: var(--paper); position: relative; }
+  .hs__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .hs__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+  .hs__head h2 { color: var(--paper); }
+  .hs__progress { width: 180px; height: 2px; background: #3a3630; position: relative; flex: none; }
+  .hs__progress i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .hs__track { display: flex; gap: 20px; padding-inline: var(--pad); will-change: transform; }
+  .col { flex: none; width: min(760px, 78vw); background: #24211d; border-radius: 6px; padding: 28px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; min-height: 380px; }
+  .col:nth-child(2) { background: var(--sea); } .col:nth-child(3) { background: #3b2a22; } .col:nth-child(4) { background: #2d2f36; }
+  .col__no { font: 600 13px var(--body); letter-spacing: .08em; color: #a69e90; }
+  .col h3 { font-size: clamp(24px, 2.6vw, 34px); margin: 10px 0 12px; color: #fff; }
+  .col p { color: #cfc8ba; font-size: 15px; }
+  .col__items { display: grid; gap: 8px; align-content: start; }
+  .mini { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; padding: 8px 12px 8px 8px; color: #fff; text-align: left; transition: background-color .2s, transform .3s var(--ease); }
+  .mini:hover { background: rgba(255, 255, 255, .13); transform: translateX(4px); }
+  .mini__art { background: var(--paper-2); border-radius: 3px; aspect-ratio: 1; display: grid; place-items: center; }
+  .mini__art .art { width: 80%; }
+  .mini span { font-size: 14px; line-height: 1.3; }
+  .mini b { font-size: 14px; white-space: nowrap; }
+
+  /* ——— Как найти ——— */
+  .visit { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .addr { font: 600 clamp(26px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 20px; }
+  .vlist { list-style: none; padding: 0; margin: 0 0 24px; border-top: 1px solid var(--line); }
+  .vlist li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .vlist span { color: var(--ink-3); }
+  .vlist a { font-weight: 600; text-decoration: none; }
+  .visit__maps { display: grid; gap: 12px; }
+
+  /* ——— Заявка ——— */
+  .req { background: var(--paper-2); }
+  .req__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 80px); }
+  .req h2 { font-size: clamp(28px, 4.6vw, 62px); }
+  .req__alt { margin-top: 28px; color: var(--ink-2); }
+  .req__alt a { font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .hero__grid, .visit, .req__grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 10.2vw; }
+    .stage { justify-self: center; max-width: 440px; margin-top: 8px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .sec__head { grid-template-columns: 1fr; }
+    .hs { height: auto !important; }
+    .hs__sticky { position: static; height: auto; padding: 72px 0; }
+    .hs__track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; transform: none !important; padding-bottom: 6px; }
+    .hs__track::-webkit-scrollbar { display: none; }
+    .col { scroll-snap-align: center; grid-template-columns: 1fr; width: 86vw; min-height: 0; padding: 22px; }
+    .hs__progress { display: none; }
+  }
+  @media (max-width: 520px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts > div, .facts > div + div { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); }
+    .facts > div:first-child { border-top: 0; }
+    .hero__cta .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="ArcadiaStore — нагору"><span class="logo__mark"></span><b>Arcadia<i>store</i></b></a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#catalog">Каталог</a><a href="#sets">Добірки</a><a href="#services">Послуги</a><a href="#visit">Як знайти</a>
+    </nav>
+    <div class="hdr__side">
+      <span class="hdr__where">Gagarinn Plaza<br>3 поверх</span>
+      <a class="hdr__phone" href="tel:+380665090101">+380 66 509 01 01</a>
+      <a class="btn btn--sm" href="#request">Заявка</a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" aria-label="Мобільне меню">
+  <a class="mnav__link" href="#catalog">Каталог</a><a class="mnav__link" href="#sets">Добірки</a><a class="mnav__link" href="#services">Послуги</a><a class="mnav__link" href="#visit">Як знайти</a><a class="mnav__link" href="#request">Заявка</a>
+  <div class="mnav__foot"><a href="tel:+380665090101">+380 66 509 01 01</a>Генуезька 5/2, Gagarinn Plaza, 3 поверх<br>Щодня 10:00–22:00</div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <span class="hero__place" data-reveal><b>3 поверх</b>ТРЦ Gagarinn Plaza · 25 років на ринку</span>
+          <h1 class="split">Спершу<br>спробувати.<br><em>Потім</em> купити.</h1>
+          <p class="lead-text" data-reveal style="--d:.35s">iPhone, Mac, Apple Watch і швейцарські годинники. Старий пристрій приймаємо в trade‑in, ремонтуємо в AppleService — тут же, на третьому поверсі.</p>
+          <div class="hero__cta" data-reveal style="--d:.5s">
+            <a class="btn btn--accent" href="#catalog">Дивитися каталог</a>
+            <a class="link" href="#visit">Як нас знайти</a>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage__disc" data-depth="8"></div>
+          <div class="stage__item s-phone" data-depth="26"><div id="st-phone"></div></div>
+          <div class="stage__item s-watch" data-depth="40"><div id="st-watch"></div></div>
+          <div class="stage__item s-buds" data-depth="34"><div id="st-buds"></div></div>
+          <button class="ptag t1" type="button" data-product="iphone-17-pro-max">iPhone 17 Pro Max<b>64 999 ₴</b></button>
+          <button class="ptag t2" type="button" data-product="rolex-datejust-41">Rolex Datejust 41<b>Full Set</b></button>
+        </div>
+      </div>
+      <div class="facts" data-reveal>
+        <div><b>25 років</b>на ринку техніки й годинників</div>
+        <div><b>Trade‑in</b>старий iPhone у залік нового</div>
+        <div><b>AppleService</b>діагностика безкоштовно, ремонт на місці</div>
+        <div><b>+380 66 509 01 01</b>Viber, WhatsApp, Telegram</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:clamp(48px,7vw,96px)" id="ticker"></div>
+
+  <section class="sec" id="catalog">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="split">Що зараз<br>на вітрині</h2>
+        <p data-reveal>Натисніть на товар — відкриється картка з характеристиками. Ціни на техніку орієнтовні, годинники — за запитом.</p>
+      </div>
+      <div id="cat"></div>
+    </div>
+  </section>
+
+  <section class="hs" id="sets">
+    <div class="hs__sticky">
+      <div class="wrap hs__head">
+        <h2>Зібрали<br>добірки</h2>
+        <div class="hs__progress" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="hs__track" id="track"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="split">Послуги<br>просто в магазині</h2>
+        <p data-reveal>Ремонтуємо й налаштовуємо Apple на місці. Ціни орієнтовні — точну скажемо після безкоштовної діагностики.</p>
+      </div>
+      <div id="svc"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit" style="padding-top:0">
+    <div class="wrap visit">
+      <div>
+        <p class="kicker" data-reveal>Як знайти</p>
+        <p class="addr" data-reveal>Генуезька 5/2,<br>Gagarinn Plaza,<br>третій поверх</p>
+        <ul class="vlist" data-reveal>
+          <li><span>Режим</span>щодня 10:00–22:00</li>
+          <li><span>Телефон</span><a href="tel:+380665090101">+380 66 509 01 01</a></li>
+          <li><span>Написати</span><span style="color:inherit"><a href="viber://chat?number=%2B380665090101">Viber</a> · <a href="https://wa.me/380665090101" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+380665090101" target="_blank" rel="noopener">Telegram</a></span></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/apple100watch/" target="_blank" rel="noopener">@apple100watch</a></li>
+        </ul>
+        <a class="btn btn--line" href="https://maps.google.com/?q=Gagarinn+Plaza+Odesa" target="_blank" rel="noopener" data-reveal>Прокласти маршрут</a>
+      </div>
+      <div class="visit__maps">
+        <div id="plan"></div>
+        <iframe class="map" title="Gagarinn Plaza на мапі" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec req" id="request">
+    <div class="wrap req__grid">
+      <div>
+        <h2 class="split">Залиште номер —<br>передзвонимо</h2>
+        <p class="lead-text" data-reveal style="margin-top:20px">Підкажемо щодо наявності й кольору, відкладемо товар або запишемо на послугу.</p>
+        <p class="req__alt" data-reveal>Зручніше написати самому? <a href="viber://chat?number=%2B380665090101">Viber</a> · <a href="https://wa.me/380665090101" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+380665090101" target="_blank" rel="noopener">Telegram</a>.<br>Свіжі надходження — в <a href="https://t.me/arcadiastore" target="_blank" rel="noopener">Telegram-каналі</a>.</p>
+      </div>
+      <div id="form" data-reveal></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../config.js"></script>
+<script src="../shared/data.js"></script>
+<script src="../shared/art.js"></script>
+<script src="../shared/lead.js"></script>
+<script src="../shared/ui.js"></script>
+<script>
+(function () {
+  var A = ARCADIA;
+  document.querySelectorAll('.logo__mark').forEach(function (m) { m.outerHTML = A.logo; });
+  document.getElementById('st-phone').innerHTML = A.art('phone', '#D8772F');
+  document.getElementById('st-watch').innerHTML = A.art('luxwatch', '#C9A55A');
+  document.getElementById('st-buds').innerHTML = A.art('earbuds', '#F2F1EE');
+  document.getElementById('ticker').innerHTML = A.tickerHTML();
+  document.getElementById('plan').innerHTML = A.planHTML();
+  document.getElementById('form').innerHTML = A.formHTML({ id: 'rq', source: 'Односторінковий сайт' });
+  document.getElementById('footer').outerHTML = A.footerHTML([['Каталог', '#catalog'], ['Добірки', '#sets'], ['Послуги', '#services'], ['Заявка', '#request']]);
+
+  var w = window.innerWidth;
+  A.catalog(document.getElementById('cat'), { limit: w < 720 ? 6 : 8 });
+
+  A.services(document.getElementById('svc'), {
+    cta: '#request', openFirst: true,
+    onBook: function (topic) {
+      var sel = document.querySelector('#request select[name=topic]'), c = document.querySelector('#request textarea');
+      if (sel) sel.value = 'Послуга або ремонт';
+      if (c) c.value = 'Послуга: ' + topic;
+    }
+  });
+
+  /* Подборки */
+  var sets = [
+    { t: 'Новий iPhone через trade‑in', d: 'Приносите старий iPhone — оцінюємо при вас і віднімаємо від ціни нового. Дані перенесемо, скло наклеїмо.', ids: ['iphone-18-pro-max', 'iphone-17-pro-max', 'iphone-16-pro-max', 'glass'] },
+    { t: 'Годинники з повним комплектом', d: 'Нові та як нові, з документами й коробкою. Свіжі надходження спершу з’являються в Telegram-каналі @arcadiastore.', ids: ['rolex-datejust-41', 'cartier-ballon-bleu', 'degrisogono-instrumentino', 'backes-strauss-regent'] },
+    { t: 'Для роботи й навчання', d: 'MacBook Air на M4, iMac для дому чи офісу та iPad Air з підтримкою Pencil. Налаштуємо під вас.', ids: ['macbook-air-m4', 'imac-24', 'ipad-air-m3'] },
+    { t: 'Знімати контент', d: 'Камера Sony ZV‑E1 для відео, складаний Galaxy Z Flip6 і планшет для монтажу в дорозі.', ids: ['sony-zv-e1', 'galaxy-z-flip6', 'tab-s7-fe'] }
+  ];
+  document.getElementById('track').innerHTML = sets.map(function (s, i) {
+    return '<article class="col"><div><span class="col__no">Добірка ' + (i + 1) + ' / ' + sets.length + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p></div><div class="col__items">' +
+      s.ids.map(function (id) { var p = A.byId(id); return '<button class="mini" type="button" data-product="' + id + '"><span class="mini__art">' + A.art(p.art, p.colors[0][1]) + '</span><span>' + A.esc(p.name) + '</span><b>' + A.priceText(p) + '</b></button>'; }).join('') +
+      '</div></article>';
+  }).join('');
+
+  var hs = document.querySelector('.hs'), track = document.getElementById('track'), bar = document.querySelector('.hs__progress i');
+  var mq = window.matchMedia('(min-width: 961px)');
+  function sizeHs() {
+    if (!mq.matches) { hs.style.height = ''; return; }
+    var dist = track.scrollWidth - window.innerWidth;
+    hs.style.height = (window.innerHeight + Math.max(dist, 0)) + 'px';
+    hs.dataset.dist = dist;
+    moveHs();
+  }
+  function moveHs() {
+    if (!mq.matches) return;
+    var r = hs.getBoundingClientRect(), dist = +hs.dataset.dist || 0;
+    var k = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - window.innerHeight || 1)));
+    track.style.transform = 'translate3d(' + (-k * dist) + 'px,0,0)';
+    bar.style.transform = 'scaleX(' + k + ')';
+  }
+  window.addEventListener('resize', sizeHs); window.addEventListener('scroll', moveHs, { passive: true });
+  if (document.fonts) document.fonts.ready.then(sizeHs); sizeHs();
+
+  /* Карта грузится, когда до неё долистали */
+  var map = document.querySelector('iframe[data-src]');
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { map.src = A.store.mapEmbed; o.disconnect(); } }, { rootMargin: '400px' }).observe(map);
+
+  A.parallax(document.getElementById('stage'));
+  A.boot();
+  /* Ссылка вида .../one-page/#services: контент строится скриптом, поэтому прокручиваем после сборки */
+  if (location.hash.length > 1) {
+    var target = document.getElementById(location.hash.slice(1));
+    var go = function () { target.scrollIntoView({ behavior: 'instant' }); };
+    if (target) { setTimeout(go, 50); if (document.fonts) document.fonts.ready.then(function () { setTimeout(go, 60); }); }
+  }
+})();
+</script>
+</body>
+</html>

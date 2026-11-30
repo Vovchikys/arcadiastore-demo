@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcadiaStore — два варіанти сайту</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .pick { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
+  .pick h1 { font-size: clamp(36px, 6vw, 80px); letter-spacing: -.04em; margin: 18px 0 36px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt { position: relative; display: block; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; padding: 26px; min-height: 260px; overflow: hidden; isolation: isolate; transition: color .3s; }
+  .opt::after { content: ''; position: absolute; inset: 0; background: var(--ink); transform: translateY(101%); transition: transform .5s var(--ease); z-index: -1; }
+  .opt:hover { color: var(--paper); } .opt:hover::after { transform: none; }
+  .opt b { font: 600 clamp(24px, 2.6vw, 34px)/1.1 var(--display); display: block; margin-bottom: 12px; }
+  .opt p { max-width: 28em; opacity: .85; }
+  .opt ul { padding-left: 18px; margin: 14px 0 0; font-size: 15px; }
+  .opt .num { position: absolute; right: 22px; top: 18px; font: 600 60px var(--display); color: var(--accent); }
+  @media (max-width: 760px) { .opts { grid-template-columns: 1fr; } .opt { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap pick">
+  <span class="kicker">ArcadiaStore · демо для погодження</span>
+  <h1 class="split">Два варіанти сайту.<br>Порівняйте й оберіть.</h1>
+  <div class="opts">
+    <a class="opt" href="one-page/index.html" data-reveal><span class="num">1</span><b>Односторінковий</b><p>Усе на одній сторінці: вітрина, добірки, послуги, як знайти та заявка. Товар відкривається в боковій панелі.</p>
+      <ul><li>швидше запустити й простіше підтримувати</li><li>добре для реклами в Instagram і Google Maps</li></ul></a>
+    <a class="opt" href="multi-page/index.html" data-reveal style="--d:.1s"><span class="num">2</span><b>Багатосторінковий</b><p>Головна, каталог, окрема сторінка кожного товару, послуги, контакти. Плавні переходи між сторінками.</p>
+      <ul><li>кожен товар може потрапити в пошук Google</li><li>зручніше, коли товарів стане понад сотню</li></ul></a>
+  </div>
+</main>
+<script src="shared/data.js"></script>
+<script src="shared/art.js"></script>
+<script src="shared/ui.js"></script>
+<script>ARCADIA.split(); ARCADIA.reveal();</script>
+</body>
+</html>

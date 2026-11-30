@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Товар — ArcadiaStore</title>
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 36V20a15 15 0 0 1 30 0v16' fill='none' stroke='%23191714' stroke-width='4.5'/%3E%3Cpath d='M14 36V22a6 6 0 0 1 12 0v14z' fill='%23E2492D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="catalog">
+<main>
+  <div class="wrap page-head" style="padding-bottom:20px">
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+  <div class="wrap prod" id="prod"></div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head"><h2 style="font-size:clamp(28px,3.4vw,44px)">З цієї ж полиці</h2><a class="link" id="more" href="catalog.html">Дивитися все</a></div>
+      <div class="rail" id="related"></div>
+    </div>
+  </section>
+</main>
+
+<script src="../config.js"></script>
+<script src="../shared/data.js"></script>
+<script src="../shared/art.js"></script>
+<script src="../shared/lead.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var A = ARCADIA;
+  var p = A.byId(new URLSearchParams(location.search).get('id')) || A.products[0];
+  document.title = p.brand + ' ' + p.name + ' — ' + A.priceText(p) + ' | ArcadiaStore';
+  document.getElementById('crumbs').innerHTML = '<a href="index.html">Головна</a><span>/</span><a href="catalog.html?cat=' + p.cat + '">' + A.catName(p.cat) + '</a><span>/</span><span>' + A.esc(p.brand) + '</span>';
+  var tagCls = p.old ? 'tag tag--sale' : 'tag';
+  document.getElementById('prod').innerHTML =
+    '<div class="prod__art">' + (p.badge ? '<span class="' + tagCls + '">' + A.esc(p.badge) + '</span>' : '') + '<div id="artbox" style="width:100%;display:grid;place-items:center">' + A.art(p.art, p.colors[0][1]) + '</div></div>' +
+    '<div><span class="kicker">' + A.esc(p.brand) + '</span><h1>' + A.esc(p.name) + '</h1>' + A.productDetailHTML(p, 'pp') +
+    '<div class="prod__form" id="pp-form"><h2>' + (p.price == null ? 'Дізнатися ціну й наявність' : 'Відкласти в магазині') + '</h2><p class="muted" style="font-size:15px">' + (p.price == null ? 'Залиште номер — надішлемо ціну, фото й відео у Viber, WhatsApp або Telegram.' : 'Перевіримо наявність кольору й притримаємо до вечора наступного дня. Оплата при отриманні.') + '</p>' +
+    A.formHTML({ id: 'pp', product: p.brand + ' ' + p.name + ' — ' + A.priceText(p), source: 'Сторінка товару', button: p.price == null ? 'Дізнатися ціну' : 'Відкласти', comment: p.cat === 'lux' ? '' : 'Колір: ' + p.colors[0][0] }) + '</div></div>';
+  var root = document.getElementById('prod');
+  var ta = root.querySelector('textarea'); if (ta) ta.dataset.auto = 1;
+  A.bindSwatches(root, p, document.getElementById('artbox'));
+  root.querySelector('a[href="#pp-form"]').addEventListener('click', function () { setTimeout(function () { root.querySelector('[name=name]').focus({ preventScroll: true }); }, 500); });
+
+  var rel = A.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; });
+  if (rel.length < 3) rel = rel.concat(A.products.filter(function (x) { return x.cat === 'acc'; })).slice(0, 6);
+  document.getElementById('related').innerHTML = rel.map(function (x) { return A.cardHTML(x, 'link'); }).join('');
+  document.getElementById('more').href = 'catalog.html?cat=' + p.cat;
+})();
+</script>
+</body>
+</html>
