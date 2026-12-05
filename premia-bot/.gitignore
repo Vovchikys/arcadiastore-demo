@@ -1,0 +1,9 @@
+# Секреты: никогда не загружать в GitHub
+.env
+.env.*
+!.env.example
+
+# Служебное
+.venv/
+__pycache__/
+*.log
