@@ -93,6 +93,8 @@ BTN_ABOUT = "🏆 О премии"
 BTN_NOMINATIONS = "📋 Номинации"
 BTN_APPLY = "📝 Подать заявку"
 BTN_QUESTION = "❓ Задать вопрос"
+BTN_CANCEL = "❌ Отменить заявку"
+MENU_BUTTONS = {BTN_ABOUT, BTN_NOMINATIONS, BTN_APPLY, BTN_QUESTION}
 
 MAIN_KEYBOARD = ReplyKeyboardMarkup(
     [
@@ -100,6 +102,12 @@ MAIN_KEYBOARD = ReplyKeyboardMarkup(
         [KeyboardButton(BTN_APPLY), KeyboardButton(BTN_QUESTION)],
     ],
     resize_keyboard=True,
+)
+
+# Во время анкеты показываем только кнопку отмены, чтобы кнопки меню
+# не попадали в ответы анкеты.
+APPLICATION_KEYBOARD = ReplyKeyboardMarkup(
+    [[KeyboardButton(BTN_CANCEL)]], resize_keyboard=True
 )
 
 APPLICATION_QUESTIONS = [
@@ -209,9 +217,15 @@ async def start_application(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     context.user_data["application"] = {}
     context.user_data["app_step"] = 0
     await update.message.reply_text(
-        "Отлично! Задам три коротких вопроса, а потом передам заявку в оргкомитет.\n\n"
-        + APPLICATION_QUESTIONS[0][1]
+        "Отлично! Задам три коротких вопроса, а потом передам заявку в оргкомитет. "
+        "Передумаете — нажмите «Отменить заявку».\n\n" + APPLICATION_QUESTIONS[0][1],
+        reply_markup=APPLICATION_KEYBOARD,
     )
+
+
+def cancel_application(context: ContextTypes.DEFAULT_TYPE) -> None:
+    context.user_data.pop("application", None)
+    context.user_data.pop("app_step", None)
 
 
 async def continue_application(
@@ -224,7 +238,9 @@ async def continue_application(
 
     if step < len(APPLICATION_QUESTIONS):
         context.user_data["app_step"] = step
-        await update.message.reply_text(APPLICATION_QUESTIONS[step][1])
+        await update.message.reply_text(
+            APPLICATION_QUESTIONS[step][1], reply_markup=APPLICATION_KEYBOARD
+        )
         return
 
     app = context.user_data.pop("application")
@@ -248,7 +264,29 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     text = update.message.text.strip()
 
     if "app_step" in context.user_data:
-        await continue_application(update, context)
+        if text == BTN_CANCEL:
+            cancel_application(context)
+            await update.message.reply_text(
+                "Заполнение заявки отменено. Вернуться к ней можно в любой момент.",
+                reply_markup=MAIN_KEYBOARD,
+            )
+            return
+        if text in MENU_BUTTONS:
+            # Нажата кнопка меню (например, со старой клавиатуры) — выходим из анкеты
+            # и выполняем то, что выбрал человек, а не записываем кнопку в ответ.
+            cancel_application(context)
+            if text != BTN_APPLY:
+                await update.message.reply_text(
+                    "Заполнение заявки прервано.", reply_markup=MAIN_KEYBOARD
+                )
+        else:
+            await continue_application(update, context)
+            return
+
+    if text == BTN_CANCEL:
+        await update.message.reply_text(
+            "Сейчас нет начатой заявки.", reply_markup=MAIN_KEYBOARD
+        )
         return
 
     if text == BTN_APPLY:
